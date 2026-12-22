@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تدريب Worksheets | Teacher Mona Alanazi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@700;800;900&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1C1C1C; --ink:#262421; --cream:#F7F4EC; --yellow:#F0DE97; --lav:#C3BBEA;
+  --peri:#8E95E6; --mint:#AEE0C0; --salmon:#E19A8E; --lime:#D9EF9C;
+  --green:#2E9E5B; --red:#C4503F; --muted:#6f6a60;
+  --b:3px solid var(--ink); --sh:6px 6px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Nunito','Tajawal',sans-serif;line-height:1.5;min-height:100vh}
+.ar{font-family:'Tajawal',sans-serif;direction:rtl;unicode-bidi:isolate}
+button{font:inherit;color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:22px 18px 40px}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--cream);margin-bottom:18px}
+.brand{font-family:'Fredoka';font-size:26px;font-weight:600;display:flex;align-items:center;gap:10px}
+.brand .ar{background:var(--yellow);color:var(--ink);border:2.5px solid var(--cream);border-radius:10px;padding:0 10px 3px;font-size:22px;font-weight:700}
+.by{font-size:15px;font-weight:800;opacity:.75}
+
+/* panel */
+.panel{background:var(--cream);border:var(--b);box-shadow:var(--sh);border-radius:24px;overflow:hidden}
+.head{padding:18px 24px 14px;border-bottom:var(--b);background:#fff}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chip{font-family:'Fredoka';font-weight:600;font-size:18px;border:2.5px solid var(--ink);border-radius:999px;padding:3px 14px}
+.chip.g{background:var(--peri);color:#fff} .chip.v{background:var(--salmon)} .chip.m{background:var(--mint)}
+.count{font-weight:900;font-size:18px;color:var(--muted)}
+.count b{color:var(--ink)}
+.track{margin-top:12px;height:10px;border:2px solid var(--ink);border-radius:99px;background:var(--cream);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--green);transition:width .4s ease}
+
+.body{padding:28px 24px 24px;min-height:420px}
+.view{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.qnum{font-family:'Fredoka';font-weight:600;font-size:18px;color:var(--muted);margin-bottom:6px}
+.qtext{font-size:clamp(24px,3.6vw,30px);font-weight:900;line-height:1.35;margin-bottom:24px}
+.gap{display:inline-block;min-width:100px;border-bottom:4px solid var(--ink);margin:0 4px;text-align:center;color:var(--green)}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;font-size:22px;font-weight:800;background:#fff;border:var(--b);border-radius:14px;padding:13px 15px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:background .2s, transform .12s}
+.opt:hover:not(:disabled){background:var(--yellow);transform:translate(-1px,-1px)}
+.opt .l{flex:none;width:34px;height:34px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:9px;background:var(--cream);font-size:17px}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--green);color:#fff}
+.opt.right .l{background:#fff;color:var(--green)}
+.opt.wrong{background:var(--salmon)}
+.opt.dim{opacity:.45;box-shadow:none}
+.opt .mk{margin-left:auto;font-weight:900}
+
+/* feedback */
+.fb{margin-top:22px;border:var(--b);border-radius:16px;background:#fff;overflow:hidden;animation:fade .3s ease both}
+.fb .line{padding:14px 18px;font-size:19px;font-weight:700;border-bottom:2px solid #e8e3d6}
+.fb .line:last-child{border-bottom:0}
+.fb .v{font-family:'Fredoka';font-weight:600;font-size:22px;display:flex;align-items:center;gap:10px}
+.fb .v.ok{background:var(--mint)} .fb .v.no{background:var(--salmon)}
+.fb strong.g{color:var(--green)} .fb strong.r{color:var(--red)}
+.fb .rule{background:var(--lime);font-size:20px}
+.more{display:block;width:100%;text-align:left;background:var(--cream);border:0;border-top:2px solid #e8e3d6;padding:12px 18px;font-size:17px;font-weight:900;cursor:pointer;color:var(--muted)}
+.more:hover{color:var(--ink)}
+.others{display:none}
+.others.show{display:block}
+.others .line{font-size:17px;color:#3c3a36}
+
+/* matching */
+.mhelp{font-size:19px;font-weight:800;color:var(--muted);margin-bottom:18px}
+.mgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:14px}
+.col{display:flex;flex-direction:column;gap:10px}
+.mi{display:flex;align-items:center;gap:10px;text-align:left;font-size:20px;font-weight:800;background:#fff;border:var(--b);border-radius:12px;padding:10px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.mi .k{flex:none;width:32px;height:32px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:8px;background:var(--cream);font-size:16px}
+.mi.sel{background:var(--lav)}
+.mi.paired{background:var(--yellow)}
+.mi .t{margin-left:auto;font-family:'Fredoka';font-size:16px;background:var(--ink);color:var(--yellow);border-radius:7px;padding:1px 9px}
+.mi.right{background:var(--green);color:#fff}
+.mi.wrong{background:var(--salmon)}
+.mi:disabled{cursor:default}
+
+/* nav */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;border-top:var(--b);background:#fff}
+.btn{font-family:'Fredoka';font-weight:600;font-size:20px;border:var(--b);border-radius:12px;padding:10px 22px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);background:#fff;transition:transform .12s}
+.btn:hover:not(:disabled){transform:translate(-1px,-1px)}
+.btn.main{background:var(--yellow)}
+.btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+.score{font-weight:900;font-size:18px}
+.score b{background:var(--ink);color:var(--yellow);border-radius:999px;padding:3px 12px;margin-left:6px}
+
+/* start + end */
+.center{text-align:center;padding-top:10px}
+.center h1{font-family:'Fredoka';font-weight:600;font-size:clamp(44px,8vw,72px);line-height:1.05}
+.center h1 .ar{display:block;font-size:.7em}
+.center p{font-size:20px;font-weight:800;color:var(--muted);margin:12px auto 0;max-width:520px}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 8px}
+.part{border:var(--b);border-radius:14px;padding:14px 10px;font-weight:900;font-size:18px}
+.part span{display:block;font-family:'Fredoka';font-weight:600;font-size:30px}
+.part.g{background:var(--peri);color:#fff} .part.v{background:var(--salmon)} .part.m{background:var(--mint)}
+.big{font-family:'Fredoka';font-weight:600;font-size:64px;line-height:1}
+
+.decor{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.decor span{position:absolute;border:3px solid var(--ink);animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(var(--r,0deg))}50%{transform:translate(8px,-14px) rotate(calc(var(--r,0deg) + 12deg))}}
+.wrap{position:relative;z-index:1}
+footer{text-align:center;color:var(--cream);opacity:.7;font-weight:800;font-size:15px;margin-top:22px}
+
+@media (max-width:640px){
+  .wrap{padding:14px 12px 30px}
+  .opts,.mgrid{grid-template-columns:1fr}
+  .body{padding:22px 16px 18px;min-height:0}
+  .head,.nav{padding-left:16px;padding-right:16px}
+  .opt{font-size:19px;padding:11px 12px}
+  .opt .l{width:30px;height:30px;font-size:15px}
+  .qtext{font-size:23px;margin-bottom:18px}
+  .qnum,.mhelp{font-size:15px}
+  .fb .line{font-size:16.5px;padding:12px 14px}
+  .fb .v{font-size:19px}
+  .fb .rule{font-size:17px}
+  .more{font-size:15px}
+  .others .line{font-size:15.5px}
+  .mi{font-size:18px}
+  .chip,.count,.score{font-size:16px}
+  .center h1{font-size:46px}
+  .center p{font-size:17px}
+  .by{display:none}
+  .qnum .ar,.mhelp .ar{display:block}
+  .parts{grid-template-columns:repeat(3,1fr);gap:8px}
+  .part{font-size:14px;padding:10px 4px}
+  .part span{font-size:24px}
+  .btn{font-size:18px;padding:9px 16px}
+}
+
+/* ---- decoration layer (v1 style) ---- */
+.panel{box-shadow:10px 10px 0 var(--ink)}
+.head{transition:background .3s}
+.head.g{background:var(--peri)} .head.v{background:var(--salmon)} .head.m{background:var(--mint)}
+.head.g .count,.head.g .count b{color:#fff}
+.head .chip{background:var(--cream)!important;color:var(--ink)!important}
+.head .count{color:var(--ink)}
+.qrow{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
+.qbadge{flex:none;font-family:'Fredoka';font-weight:600;font-size:22px;min-width:52px;text-align:center;border:var(--b);border-radius:14px;padding:4px 8px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg)}
+.qbadge.g{background:var(--peri);color:#fff} .qbadge.v{background:var(--salmon)}
+.qrow .qtext{margin-bottom:0}
+.gap{border-bottom:4px dashed var(--peri)!important}
+.opt{box-shadow:4px 4px 0 var(--ink)}
+.opt:hover:not(:disabled){box-shadow:6px 6px 0 var(--ink);transform:translate(-2px,-2px)}
+.opt .l{background:var(--lav)}
+.opt.right{animation:pop .45s ease}
+.opt.wrong{animation:shake .4s ease}
+@keyframes pop{40%{transform:scale(1.05)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb .line.ic{display:flex;gap:10px;align-items:flex-start}
+.fb .dot{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;border:2px solid var(--ink);margin-top:2px}
+.fb .dot.g{background:var(--green)} .fb .dot.r{background:var(--red)} .fb .dot.k{background:var(--ink)}
+.mi .k{background:var(--yellow)}
+.nav{background:var(--cream)}
+/* hero start */
+.hero{position:relative;overflow:hidden;background:var(--yellow);border:var(--b);border-radius:20px;padding:34px 26px 30px;text-align:left;box-shadow:6px 6px 0 var(--ink)}
+.hero .blob{position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:var(--peri);border:var(--b);border-radius:50%}
+.hero .blob2{position:absolute;right:90px;bottom:-50px;width:110px;height:110px;background:var(--mint);border:var(--b);border-radius:24px;transform:rotate(18deg)}
+.hero>*:not(.blob):not(.blob2){position:relative}
+.hero .tag{display:inline-block;background:var(--ink);color:var(--cream);font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.hero h1{font-family:'Fredoka';font-weight:600;font-size:clamp(44px,8vw,78px);line-height:1;margin:18px 0 10px}
+.hero h1 .ar{display:inline-block;background:var(--lav);border:var(--b);box-shadow:4px 4px 0 var(--ink);border-radius:14px;padding:0 14px 6px;margin-inline-end:10px;transform:rotate(-3deg);font-size:.85em}
+.hero p{font-size:19px;font-weight:800;color:var(--ink);max-width:460px;margin:0}
+.hero .credit{display:inline-block;margin-top:18px;background:var(--cream);border:var(--b);border-radius:999px;padding:6px 18px;font-weight:900;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
+.part{box-shadow:4px 4px 0 var(--ink)}
+.part:nth-child(1){transform:rotate(-1.5deg)} .part:nth-child(3){transform:rotate(1.5deg)}
+.cf{position:fixed;top:-20px;width:13px;height:13px;border:2px solid var(--ink);z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+footer .sig{display:inline-block;background:var(--cream);color:var(--ink);border:var(--b);border-radius:999px;padding:6px 20px;font-family:'Fredoka';font-weight:600;font-size:18px;box-shadow:4px 4px 0 var(--yellow)}
+footer{opacity:1!important}
+@media (max-width:640px){
+  .qbadge{font-size:18px;min-width:44px}
+  .hero{padding:28px 18px 24px}
+  .hero p{font-size:16.5px}
+  .hero .blob{width:130px;height:130px}
+  .parts .part{transform:none!important}
+}
+
+
+/* matching table */
+.mt{width:100%;border-collapse:separate;border-spacing:0;border:var(--b);border-radius:16px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.mt th{background:var(--mint);font-family:'Fredoka';font-weight:600;font-size:19px;text-align:left;padding:10px 14px;border-bottom:var(--b)}
+.mt th+th,.mt td+td{border-left:3px solid var(--ink)}
+.mt td{padding:8px 12px;border-bottom:2px solid #e8e3d6;vertical-align:middle;font-size:20px;font-weight:800}
+.mt tr:last-child td{border-bottom:0}
+.mt-w{width:46%;white-space:nowrap}
+.mt-n{display:inline-block;min-width:30px;color:var(--muted);font-size:16px}
+.slot{display:inline-grid;place-items:center;width:46px;height:42px;margin-right:10px;vertical-align:middle;border:3px dashed var(--peri);border-radius:10px;background:var(--cream);font-family:'Fredoka';font-weight:600;font-size:21px;cursor:pointer;transition:all .15s}
+.slot.over{background:var(--lav);border-style:solid;transform:scale(1.1)}
+.slot.filled{border:3px solid var(--ink);background:var(--yellow);box-shadow:2px 2px 0 var(--ink);animation:pop .3s ease}
+.slot.right{background:var(--green);color:#fff;border-color:var(--ink)}
+.slot.wrong{background:var(--salmon);text-decoration:line-through}
+.fix{display:inline-grid;place-items:center;width:30px;height:30px;margin:0 8px 0 -4px;border-radius:50%;background:var(--green);color:#fff;font-family:'Fredoka';font-size:16px;border:2px solid var(--ink);vertical-align:middle}
+.chip-l{display:inline-grid;place-items:center;width:42px;height:40px;margin-right:10px;vertical-align:middle;border:3px solid var(--ink);border-radius:10px;background:var(--lav);font-family:'Fredoka';font-weight:600;font-size:20px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:3px 3px 0 var(--ink);transition:opacity .2s, transform .15s}
+.chip-l:hover{transform:translate(-1px,-1px)}
+.chip-l.sel{background:var(--yellow);transform:scale(1.12)}
+.chip-l.used{opacity:.35;box-shadow:none}
+.chip-l.done{cursor:default;pointer-events:none}
+.chip-l.ghost{position:fixed;z-index:100;pointer-events:none;margin:0;transform:translate(-50%,-50%) scale(1.15) rotate(-4deg);background:var(--yellow);box-shadow:6px 6px 0 var(--ink)}
+.cell{display:flex;align-items:center}
+.mt-word,.mt-mean{min-width:0}
+.slot,.chip-l,.fix{flex:none}
+.mt-ar{display:block;font-size:15px;font-weight:700;color:var(--muted);line-height:1.2;text-align:left}
+.mtip{font-size:15px;color:var(--muted);font-weight:700;margin-top:10px}
+@media (max-width:640px){
+  .mt td{padding:7px 7px;font-size:16px}
+  .mt th{font-size:16px;padding:8px 8px}
+  .mt-n{min-width:22px;font-size:13px}
+  .slot{width:38px;height:36px;margin-right:6px;font-size:18px}
+  .chip-l{width:36px;height:34px;margin-right:6px;font-size:17px}
+  .mt-w{white-space:normal;width:47%}
+  .mt-word{font-size:15.5px}
+  .mt-mean{display:inline}
+}
+
+
+/* section chooser */
+.stabs{display:flex;gap:6px;flex-wrap:wrap}
+.stab{font-family:'Fredoka';font-weight:600;font-size:16px;border:2.5px solid var(--ink);border-radius:999px;padding:3px 12px;background:rgba(255,255,255,.55);cursor:pointer;color:var(--ink)!important}
+.stab.on{background:var(--cream);box-shadow:2px 2px 0 var(--ink)}
+.stab.home{padding:3px 10px}
+.pick{font-family:'Fredoka';font-weight:600;font-size:24px;color:var(--ink);margin-top:26px}
+button.part{cursor:pointer;font-family:'Nunito';color:inherit;transition:transform .15s, box-shadow .15s}
+.part.g{color:#fff}
+button.part:hover{transform:translate(-2px,-2px) rotate(0)!important;box-shadow:7px 7px 0 var(--ink)}
+.part em{display:block;font-style:normal;font-size:15px;margin-top:4px;opacity:.85}
+.parts{margin-top:14px!important}
+@media (max-width:640px){
+  .meta{flex-direction:column;align-items:flex-start;gap:8px}
+  .stab{font-size:14px;padding:2px 10px}
+  .pick{font-size:20px}
+  .nav .btn{white-space:nowrap;font-size:16px;padding:8px 12px}
+  .nav{gap:6px}
+  .part em{font-size:12.5px}
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="decor" id="decor"></div>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="ar">تدريب</span>Worksheets</div>
+    <div class="by">By Teacher Mona Alanazi</div>
+  </div>
+
+  <div class="panel">
+    <div class="head" id="head" style="display:none">
+      <div class="meta"><div class="stabs"><button class="stab home" data-s="home" title="Sections">⌂</button><button class="stab" data-s="g">Grammar</button><button class="stab" data-s="v">Vocabulary</button><button class="stab" data-s="m">Matching</button></div><span class="count" id="count"></span></div>
+      <div class="track"><i id="bar"></i></div>
+    </div>
+    <div class="body" id="body"></div>
+    <div class="nav" id="nav" style="display:none">
+      <button class="btn" id="prev">← Back</button>
+      <span class="score">Score<b id="score">0</b></span>
+      <button class="btn main" id="next">Next →</button>
+    </div>
+  </div>
+
+  <footer><span class="sig">By Teacher Mona Alanazi</span></footer>
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const grammar = [
+ {q:"_____ will he go? He will go to <u>Dubai</u>.", o:["What","Where","Who","When"], a:1,
+  e:["“What” asks about a thing, not a place.","“Where” asks about a place, and Dubai is a place.","“Who” asks about a person.","“When” asks about time."],
+  r:"Where = للسؤال عن المكان، والإجابة (Dubai) مكان"},
+ {q:"He is interested _____ reading books.", o:["in","of","on","at"], a:0,
+  e:["We always say “interested in”. It is a fixed phrase.","We don’t say “interested of”.","We don’t say “interested on”.","We don’t say “interested at”."],
+  r:"interested تأتي دائمًا مع حرف الجر in"},
+ {q:"The windows _____ every day.", o:["is cleaned","was cleaned","are cleaned","were cleaned"], a:2,
+  e:["“is” is singular, but “windows” is plural.","“was” is past and singular, but “every day” means present simple.","Present simple passive: plural subject + are + past participle, and “every day” = a habit.","“were” is past, but “every day” means present simple."],
+  r:"المبني للمجهول في المضارع البسيط: am / is / are + التصريف الثالث، و windows جمع ← are"},
+ {q:"At this time tomorrow, I’ll _____ in the ocean.", o:["be swimming","am swimming","swimming","swam"], a:0,
+  e:["Future continuous: will + be + verb-ing, for an action in progress at a future time.","After “will” we can’t use “am”.","After “will” we need “be” before the -ing verb.","“swam” is past, but the sentence is about tomorrow."],
+  r:"At this time tomorrow ← المستقبل المستمر: will be + فعل-ing"},
+ {q:"The jacket is _____ small for me. I need a bigger size.", o:["too","enough","at","in"], a:0,
+  e:["“too + adjective” means more than you want. It is a problem, so she needs a bigger size.","“enough” comes after the adjective (small enough) and means “sufficient”, so it doesn’t fit here.","“at” is a preposition and doesn’t go before an adjective.","“in” is a preposition and doesn’t go before an adjective."],
+  r:"too + صفة = أكثر من اللازم (مشكلة)"},
+ {q:"Apple juice is as _____ as orange juice.", o:["health","healthier","healthiest","healthy"], a:3,
+  e:["“health” is a noun; we need an adjective.","We don’t use the comparative (-er) with “as … as”.","We don’t use the superlative (-est) with “as … as”.","as + adjective (base form) + as shows that two things are equal."],
+  r:"as + الصفة بدون تغيير + as = للمساواة"},
+ {q:"While I was sleeping, my sister _____.", o:["cooks","cooking","was cooking","cooked"], a:2,
+  e:["“cooks” is present, but the sentence is in the past.","“cooking” needs a helping verb (was).","Past continuous: two long actions happening at the same time in the past (while … was …ing).","“cooked” is past simple for a short, finished action. Here both actions were in progress at the same time, so we use past continuous."],
+  r:"While + ماضي مستمر … ماضي مستمر = حدثان مستمران في نفس الوقت"},
+ {q:"How _____ lessons has she explained?", o:["many","much","long","old"], a:0,
+  e:["“lessons” is plural and countable, so we use “How many”.","“How much” is for uncountable nouns (water, money).","“How long” asks about time or length.","“How old” asks about age."],
+  r:"How many + اسم معدود جمع"},
+ {q:"Sara cut _____ while she was peeling potatoes.", o:["myself","herself","himself","ourselves"], a:1,
+  e:["“myself” goes with “I”.","Sara = she ← herself.","“himself” goes with “he”.","“ourselves” goes with “we”."],
+  r:"الضمير الانعكاسي يتبع الفاعل: she ← herself"},
+ {q:"She _____ 30 pages.", o:["has read","have read","has been reading","are reading"], a:0,
+  e:["Present perfect simple, because we say how many (30 pages are finished).","“have” goes with I / you / we / they, not “she”.","Present perfect continuous focuses on the activity and its duration, not a finished number.","“are” doesn’t go with “she”."],
+  r:"عند ذكر عدد أو كمية منجزة نستخدم المضارع التام البسيط has / have + التصريف الثالث"},
+ {q:"It _____ now.", o:["is raining","rains","rain","raining"], a:0,
+  e:["“now” means present continuous: is + verb-ing.","“rains” is present simple (habits), not “now”.","“rain” has no correct verb form with “it”.","“raining” needs “is” before it."],
+  r:"now ← المضارع المستمر am / is / are + فعل-ing"},
+ {q:"They were talking while they _____ waiting for the bus.", o:["was","is","were","are"], a:2,
+  e:["“was” goes with I / he / she / it.","“is” is present, but the sentence is in the past.","“they” + past continuous ← were + verb-ing.","“are” is present, but the sentence is in the past."],
+  r:"they ← were في الماضي المستمر"},
+ {q:"My car is _____ than your car.", o:["fast","fastest","the fastest","faster"], a:3,
+  e:["“fast” is the base form. With “than” we need the comparative.","“fastest” is the superlative, used for one out of a group.","“the fastest” is the superlative, not used with “than”.","Comparative: short adjective + -er + than."],
+  r:"المقارنة بين شيئين: صفة قصيرة + er + than"},
+ {q:"He isn’t going to the gym today _____ he is sick.", o:["so","because","rather","too"], a:1,
+  e:["“so” introduces a result, not a reason.","“because” gives the reason: he is sick.","“rather” means “quite”, not a reason.","“too” means “also” or “very much”."],
+  r:"because = لأن (تأتي قبل السبب)"},
+ {q:"Computers will _____ many functions.", o:["perform","performed","performing","performs"], a:0,
+  e:["After “will” we always use the base form of the verb.","“performed” is past. It can’t come after “will”.","“performing” needs “be” (will be performing).","No “-s” after “will”."],
+  r:"will + الفعل في صورته الأساسية"},
+ {q:"How about _____ a time capsule for the school project?", o:["make","making","makes","made"], a:1,
+  e:["After “How about” we don’t use the base form.","“How about + verb-ing” is used for suggestions.","No “-s” form after “How about”.","No past form after “How about”."],
+  r:"How about + فعل-ing = للاقتراح"},
+ {q:"The school will close soon, _____ it?", o:["will","won’t","aren’t","isn’t"], a:1,
+  e:["A positive sentence needs a negative tag.","Positive sentence with “will” ← negative tag “won’t”.","The helping verb is “will”, not “are”.","The helping verb is “will”, not “is”."],
+  r:"Question tag: جملة مثبتة ← سؤال منفي بنفس الفعل المساعد (will ← won’t)"},
+ {q:"The coffee isn’t hot _____.", o:["enough","so","very","rather"], a:0,
+  e:["adjective + enough at the end: “hot enough”.","“so” comes before the adjective, not after it.","“very” comes before the adjective (very hot).","“rather” comes before the adjective (rather hot)."],
+  r:"enough تأتي بعد الصفة: hot enough"}
+];
+
+const vocab = [
+ {q:"Verne’s characters explored the ocean in a _____.", o:["submarine","rocket","car","train"], a:0,
+  e:["A submarine travels under the ocean, so it is used to explore the sea.","A rocket goes into space, not the ocean.","A car moves on roads, not in the ocean.","A train moves on rails on land."],
+  r:"submarine = غواصة"},
+ {q:"Jules Verne wrote about rockets and submarines before they existed, so people call him a _____.", o:["tourist","farmer","visionary","soldier"], a:2,
+  e:["A tourist visits places. It has nothing to do with imagining the future.","A farmer grows crops.","A visionary imagines the future before it happens, just like Verne.","A soldier works in the army."],
+  r:"visionary = صاحب رؤية"},
+ {q:"The company opened a new _____ in Canada.", o:["franchise","rocket","disease","compact"], a:0,
+  e:["A franchise is a branch of a business that a company opens in another place.","A company doesn’t “open” a rocket.","A disease is an illness, not a business.","“compact” means small; it is not a business."],
+  r:"franchise = امتياز تجاري"},
+ {q:"Air _____ can harm both people and nature.", o:["honesty","leather","unemployment","pollution"], a:3,
+  e:["Honesty is a good quality; it doesn’t harm nature.","Leather is a material from animal skin.","Unemployment means having no job, not something in the air.","Air pollution means dirty air. It harms people and nature."],
+  r:"pollution = تلوّث"},
+ {q:"Ali wanted to buy a small _____ car.", o:["compact","detectives","anorexia","hub"], a:0,
+  e:["“compact” means small and easy to park, used to describe a small car.","“detectives” are people who solve crimes.","“anorexia” is an illness, not a type of car.","“hub” means a centre."],
+  r:"compact = صغير"},
+ {q:"You can _____ cars the way you want.", o:["react","occur","cure","customize"], a:3,
+  e:["“react” means to respond to something.","“occur” means to happen.","“cure” means to make a sick person well.","“customize” means to change something to suit what you want."],
+  r:"customize = يُخصّص"},
+ {q:"_____ in Riyadh is a big problem because there are many cars on the road.", o:["Traffic","Economy","Business","Deforestation"], a:0,
+  e:["Traffic means the cars on the road. Many cars ← traffic problem.","Economy is about money and trade.","Business is about companies and work.","Deforestation means cutting down forests."],
+  r:"traffic = زحمة"},
+ {q:"Khalid has different _____. He’s organized, reliable and hardworking.", o:["motivation","jobs","qualities","experiences"], a:2,
+  e:["Motivation is the reason that pushes you to do something.","Organized, reliable and hardworking are not jobs.","Qualities are personal features, like organized and reliable.","Experiences are things that happened to you."],
+  r:"qualities = صفات"}
+];
+
+const matchData = {
+  words:["Enterprises","Hub","Career","Bald","Limited","Recover","Burst","Launch","Transparent"],
+  means:[["a","center"],["b","job"],["c","kept within a boundary"],["d","businesses"],["e","having no hair"],["f","get better"],["g","send into space"],["h","explode"],["i","honest"],["j","accept"]],
+  key:{Enterprises:"d",Hub:"a",Career:"b",Bald:"e",Limited:"c",Recover:"f",Burst:"h",Launch:"g",Transparent:"i"},
+  ar:{Enterprises:"شركات",Hub:"مركز",Career:"مهنة",Bald:"أصلع",Limited:"محدود",Recover:"يتعافى",Burst:"ينفجر",Launch:"يُطلق",Transparent:"شفّاف"}
+};
+
+[[3,4],[15,16]].forEach(([x,y])=>{const t=grammar[x];grammar[x]=grammar[y];grammar[y]=t;});
+
+
+/* ---------- STEPS ---------- */
+const steps=[];
+grammar.forEach((q,i)=>steps.push({type:"q",sec:"g",q,n:i+1}));
+vocab.forEach((q,i)=>steps.push({type:"q",sec:"v",q,n:grammar.length+i+1}));
+steps.push({type:"match",sec:"m"});
+const SEC={g:0,v:grammar.length,m:steps.length-1};
+const TOTAL=grammar.length+vocab.length+matchData.words.length;
+const L=["a","b","c","d"];
+const ans={};            // step index -> chosen option
+let match={sel:null,pairs:{},checked:false,right:0};
+let cur=-1;              // -1 start, steps.length = end
+
+const $=id=>document.getElementById(id);
+
+function score(){
+  let r=0; for(const k in ans) if(ans[k]===steps[k].q.a) r++;
+  return r+(match.checked?match.right:0);
+}
+function answered(){return Object.keys(ans).length+(match.checked?matchData.words.length:0);}
+
+function show(i){
+  cur=i; const body=$("body");
+  const inQ=i>=0&&i<steps.length;
+  $("head").style.display=inQ?"":"none";
+  $("nav").style.display=inQ?"":"none";
+  if(i<0) return start();
+  if(i>=steps.length) return end();
+  const st=steps[i];
+  const names={g:["Grammar","g"],v:["Vocabulary","v"],m:["Matching","m"]};
+  document.querySelectorAll(".stab").forEach(t=>t.classList.toggle("on",t.dataset.s===st.sec)); $("head").className="head "+st.sec;
+  $("count").innerHTML=st.type==="q"?`Question <b>${st.n}</b> of ${TOTAL}`:`Questions <b>${grammar.length+vocab.length+1}–${TOTAL}</b>`;
+  $("bar").style.width=(answered()/TOTAL*100)+"%";
+  $("score").textContent=score();
+  $("prev").disabled=false;
+  $("prev").textContent=i===SEC[st.sec]?"⌂ Sections":"← Back";
+  const lastOfSec=i===steps.length-1||steps[i+1].sec!==st.sec;
+  $("next").textContent=lastOfSec?"Finish section ✓":"Next →";
+  body.innerHTML="";
+  const v=document.createElement("div"); v.className="view"; body.appendChild(v);
+  st.type==="q"?drawQ(v,st,i):drawMatch(v);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function drawQ(v,st,i){
+  const q=st.q;
+  v.innerHTML=`<div class="qnum">Choose the correct answer · <span class="ar">اختاري الإجابة الصحيحة</span></div>
+   <div class="qrow"><div class="qbadge ${st.sec}">${st.n}</div><div class="qtext">${q.q.replace("_____",'<span class="gap">&nbsp;</span>')}</div></div>
+   <div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">${L[j]}</span>${o}<span class="mk"></span></button>`).join("")}</div>
+   <div id="fb"></div>`;
+  v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(ans[i]===undefined){ans[i]=+b.dataset.j; paintQ(v,q,i); if(ans[i]===q.a) burst(10); $("score").textContent=score(); $("bar").style.width=(answered()/TOTAL*100)+"%";} });
+  if(ans[i]!==undefined) paintQ(v,q,i,true);
+}
+
+function paintQ(v,q,i){
+  const j=ans[i], ok=j===q.a;
+  v.querySelectorAll(".opt").forEach((b,k)=>{
+    b.disabled=true;
+    if(k===q.a){b.classList.add("right");b.querySelector(".mk").textContent="✓";}
+    else if(k===j){b.classList.add("wrong");b.querySelector(".mk").textContent="✗";}
+    else b.classList.add("dim");
+  });
+  v.querySelector(".gap").textContent=q.o[q.a];
+  const others=q.o.map((o,k)=>(k===q.a||k===j)?"":`<div class="line ic"><span class="dot r">✗</span><div><strong class="r">${L[k]}) ${o}</strong>: ${q.e[k]}</div></div>`).join("");
+  v.querySelector("#fb").innerHTML=`<div class="fb">
+    <div class="line v ${ok?"ok":"no"}">${ok?"✓ Correct!":"✗ Not quite"} <span class="ar" style="margin-left:auto">${ok?"إجابة صحيحة":"إجابة خاطئة"}</span></div>
+    <div class="line ic"><span class="dot g">✓</span><div><strong class="g">${L[q.a]}) ${q.o[q.a]}</strong>: ${q.e[q.a]}</div></div>
+    ${ok?"":`<div class="line ic"><span class="dot r">✗</span><div><strong class="r">${L[j]}) ${q.o[j]}</strong>: ${q.e[j]}</div></div>`}
+    <div class="line rule ic"><span class="dot k">★</span><span class="ar" style="flex:1">${q.r}</span></div>
+    <button class="more">＋ Why are the other choices wrong? · <span class="ar">لماذا الخيارات الأخرى خطأ؟</span></button>
+    <div class="others">${others}</div></div>`;
+  const m=v.querySelector(".more"), o=v.querySelector(".others");
+  m.onclick=()=>{o.classList.toggle("show"); m.firstChild.textContent=o.classList.contains("show")?"－ Hide · ":"＋ Why are the other choices wrong? · ";};
+}
+
+function drawMatch(v){
+  const base=grammar.length+vocab.length, W=matchData.words, M=matchData.means;
+  const rows=M.map((m,i)=>{
+    const w=W[i];
+    const left=w?`<td class="mt-w"><div class="cell"><span class="mt-n">${base+i+1}</span><span class="slot" data-w="${w}"></span><span class="mt-word">${w}<small class="mt-ar ar">${matchData.ar[w]}</small></span></div></td>`:`<td class="mt-w"></td>`;
+    return `<tr>${left}<td class="mt-m"><div class="cell"><span class="chip-l" data-m="${m[0]}">${m[0]}</span><span class="mt-mean">${m[1]}</span></div></td></tr>`;
+  }).join("");
+  v.innerHTML=`<div class="qnum">Match the words with their meanings · <span class="ar">صِلي الكلمة بمعناها</span></div>
+   <div class="mhelp">Drag the letter into the box before the word. <span class="ar">اسحبي الحرف وضعيه في المربع قبل الكلمة</span></div>
+   <table class="mt"><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>${rows}</tbody></table>
+   <div class="mtip ar">يمكنك أيضًا الضغط على الحرف ثم على المربع · اضغطي على المربع لإفراغه</div>
+   <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+     <button class="btn main" id="chk">✓ Check · <span class="ar">تحقق</span></button>
+     <button class="btn" id="rst">↺ Reset</button>
+   </div>
+   <div id="mfb"></div>`;
+  $("chk").onclick=()=>checkMatch(v);
+  $("rst").onclick=()=>{match={sel:null,pairs:{},checked:false,right:0}; $("score").textContent=score(); $("bar").style.width=(answered()/TOTAL*100)+"%"; drawMatch(v);};
+  // slots: tap to place selected letter, or tap to clear
+  v.querySelectorAll(".slot").forEach(sl=>sl.onclick=()=>{
+    if(match.checked) return;
+    const w=sl.dataset.w;
+    if(match.sel){ place(w,match.sel); match.sel=null; }
+    else if(match.pairs[w]) delete match.pairs[w];
+    paintMatch(v);
+  });
+  // chips: drag with pointer, or tap to select
+  v.querySelectorAll(".chip-l").forEach(ch=>{
+    ch.addEventListener("pointerdown",e=>{
+      if(match.checked) return;
+      e.preventDefault();
+      const k=ch.dataset.m, sx=e.clientX, sy=e.clientY; let ghost=null, over=null;
+      const move=ev=>{
+        if(!ghost && Math.hypot(ev.clientX-sx,ev.clientY-sy)<6) return;
+        if(!ghost){ghost=ch.cloneNode(true); ghost.classList.add("ghost"); document.body.appendChild(ghost);}
+        ghost.style.left=ev.clientX+"px"; ghost.style.top=ev.clientY+"px";
+        ghost.style.display="none"; const el=document.elementFromPoint(ev.clientX,ev.clientY); ghost.style.display="";
+        const sl=el&&el.closest(".slot");
+        if(over&&over!==sl) over.classList.remove("over");
+        over=sl; if(sl) sl.classList.add("over");
+      };
+      const up=()=>{
+        document.removeEventListener("pointermove",move); document.removeEventListener("pointerup",up); document.removeEventListener("pointercancel",up);
+        if(ghost){ ghost.remove(); if(over){over.classList.remove("over"); place(over.dataset.w,k); match.sel=null;} }
+        else { match.sel = match.sel===k?null:k; }
+        paintMatch(v);
+      };
+      document.addEventListener("pointermove",move); document.addEventListener("pointerup",up); document.addEventListener("pointercancel",up);
+    });
+  });
+  paintMatch(v); if(match.checked) finishMatch(v);
+}
+function place(w,k){ for(const x in match.pairs) if(match.pairs[x]===k) delete match.pairs[x]; match.pairs[w]=k; }
+function paintMatch(v){
+  v.querySelectorAll(".slot").forEach(sl=>{const p=match.pairs[sl.dataset.w]; sl.textContent=p||""; sl.classList.toggle("filled",!!p);});
+  const used=Object.values(match.pairs);
+  v.querySelectorAll(".chip-l").forEach(c=>{c.classList.toggle("used",used.includes(c.dataset.m)); c.classList.toggle("sel",match.sel===c.dataset.m);});
+}
+function checkMatch(v){
+  if(match.checked) return;
+  if(Object.keys(match.pairs).length<matchData.words.length){
+    $("mfb").innerHTML=`<div class="fb"><div class="line v no">Fill all ${matchData.words.length} boxes first <span class="ar" style="margin-left:auto">املئي كل المربعات أولًا</span></div></div>`; return;
+  }
+  match.checked=true; match.right=matchData.words.filter(w=>match.pairs[w]===matchData.key[w]).length;
+  $("score").textContent=score(); $("bar").style.width=(answered()/TOTAL*100)+"%";
+  if(match.right===matchData.words.length) burst(30);
+  finishMatch(v);
+}
+function finishMatch(v){
+  const mean=k=>matchData.means.find(m=>m[0]===k)[1];
+  v.querySelectorAll(".chip-l").forEach(c=>{c.classList.add("done");c.classList.remove("sel");});
+  let rows="", wrong=0;
+  matchData.words.forEach(w=>{
+    const k=matchData.key[w], ok=match.pairs[w]===k, sl=v.querySelector(`.slot[data-w="${w}"]`);
+    sl.classList.add(ok?"right":"wrong");
+    if(!ok){ wrong++; if(!sl.parentNode.querySelector(".fix")) sl.insertAdjacentHTML("afterend",`<span class="fix">${k}</span>`);
+      rows+=`<div class="line ic"><span class="dot r">✗</span><div><strong class="r">${w}</strong> doesn’t mean “${mean(match.pairs[w])}”. Correct: <strong class="g">${k}) ${mean(k)}</strong> <span class="ar">(${matchData.ar[w]})</span></div></div>`;}
+  });
+  const all=matchData.words.map(w=>`<div class="line ic"><span class="dot g">✓</span><div><strong class="g">${w}</strong> = ${matchData.key[w]}) ${mean(matchData.key[w])} <span class="ar">(${matchData.ar[w]})</span></div></div>`).join("");
+  $("mfb").innerHTML=`<div class="fb">
+    <div class="line v ${wrong?"no":"ok"}">${match.right} / ${matchData.words.length} correct <span class="ar" style="margin-left:auto">${wrong?"راجعي الأخطاء":"ممتاز!"}</span></div>
+    ${rows}
+    <div class="line rule ic"><span class="dot k">★</span><span class="ar" style="flex:1">الحرف j) accept (يقبل) زائد ولا يطابق أي كلمة</span></div>
+    <button class="more">＋ Show all answers · <span class="ar">عرض كل الإجابات</span></button>
+    <div class="others">${all}</div></div>`;
+  const m=v.querySelector(".more"), o=v.querySelector(".others"); m.onclick=()=>o.classList.toggle("show");
+}
+const CC=["#F0DE97","#C3BBEA","#8E95E6","#AEE0C0","#E19A8E","#D9EF9C"];
+function burst(n){ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for(let i=0;i<n;i++){const d=document.createElement("div");d.className="cf";d.style.left=Math.random()*100+"vw";d.style.background=CC[i%6];
+  d.style.borderRadius=Math.random()>.5?"50%":"3px";d.style.animationDuration=(1.6+Math.random()*1.5)+"s";d.style.animationDelay=Math.random()*.25+"s";
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3500);} }
+function start(){
+  $("body").innerHTML=`<div class="view">
+    <div class="hero"><div class="blob"></div><div class="blob2"></div>
+      <span class="tag">English · First Secondary</span>
+      <h1><span class="ar">تدريب</span>Worksheets</h1>
+      <p>Answer each question and read why it is right or wrong.</p>
+      <p class="ar" style="margin-top:4px">أجيبي عن كل سؤال واقرئي سبب صحة الإجابة أو خطئها</p>
+      <span class="credit">By Teacher Mona Alanazi</span>
+    </div>
+    <div class="center">
+    <h2 class="pick">Choose a section · <span class="ar">اختاري القسم</span></h2>
+    <div class="parts">
+      <button class="part g" onclick="show(SEC.g)"><span>18</span>Grammar<em>Start →</em></button>
+      <button class="part v" onclick="show(SEC.v)"><span>8</span>Vocabulary<em>Start →</em></button>
+      <button class="part m" onclick="show(SEC.m)"><span>${matchData.words.length}</span>Matching<em>Start →</em></button>
+    </div>
+  </div></div>`;
+}
+function end(){
+  const s=score(), p=Math.round(s/TOTAL*100);
+  const sec=(from,to)=>{let r=0,n=0;for(let k=from;k<to;k++){n++; if(ans[k]===steps[k].q.a) r++;} return r+" / "+n;};
+  if(p>=70) setTimeout(()=>burst(40),200);
+  const msg=p>=90?"Excellent work! · عمل رائع":p>=70?"Good job! · أحسنتِ":"Keep practising · واصلي التدريب";
+  $("body").innerHTML=`<div class="view center">
+    <p style="margin-top:0">Your score</p>
+    <div class="big">${s} / ${TOTAL}</div>
+    <p style="color:var(--ink)">${msg}</p>
+    <div class="parts">
+      <button class="part g" onclick="show(SEC.g)"><span>${sec(0,grammar.length)}</span>Grammar<em>Open →</em></button>
+      <button class="part v" onclick="show(SEC.v)"><span>${sec(grammar.length,grammar.length+vocab.length)}</span>Vocabulary<em>Open →</em></button>
+      <button class="part m" onclick="show(SEC.m)"><span>${match.checked?match.right:0} / ${matchData.words.length}</span>Matching<em>Open →</em></button>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+      <button class="btn" onclick="show(-1)">⌂ Sections · <span class="ar">الأقسام</span></button>
+      <button class="btn main" onclick="restart()">↺ Start again</button>
+    </div>
+  </div>`;
+}
+function restart(){for(const k in ans) delete ans[k]; match={sel:null,pairs:{},checked:false,right:0}; show(-1);}
+
+$("prev").onclick=()=>{ const st=steps[cur]; cur===SEC[st.sec]?show(-1):show(cur-1); };
+$("next").onclick=()=>{ const st=steps[cur]; (cur===steps.length-1||steps[cur+1].sec!==st.sec)?show(steps.length):show(cur+1); };
+document.querySelectorAll(".stab").forEach(t=>t.onclick=()=>t.dataset.s==="home"?show(-1):show(SEC[t.dataset.s]));
+document.addEventListener("keydown",e=>{ if(cur<0||cur>=steps.length) return; if(e.key==="ArrowRight") $("next").click(); if(e.key==="ArrowLeft") $("prev").click(); });
+(function(){const box=document.getElementById("decor");const cols=["#F0DE97","#C3BBEA","#8E95E6","#AEE0C0","#E19A8E","#D9EF9C"];
+[[3,14],[93,9],[5,60],[95,46],[2,88],[91,85],[48,97],[20,4],[75,30],[12,38],[84,68]].forEach(([x,y],i)=>{const s=document.createElement("span");const z=14+(i%3)*8;
+s.style.cssText=`width:${z}px;height:${z}px;left:${x}vw;top:${y}vh;background:${cols[i%6]};border-radius:${i%2?"50%":"6px"};animation-delay:${-i*2}s`;
+s.style.setProperty("--r",(i*23)+"deg");box.appendChild(s);});})();
+show(-1);
+</script>
+</body>
+</html>
